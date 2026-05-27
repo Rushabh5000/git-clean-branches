@@ -1,0 +1,25 @@
+{
+  "name": "git-clean-branches",
+  "version": "1.0.0",
+  "description": "Interactively clean up merged and stale local git branches — zero dependencies",
+  "bin": {
+    "git-clean-branches": "./bin/git-clean-branches.js"
+  },
+  "keywords": [
+    "git",
+    "branches",
+    "cleanup",
+    "merged",
+    "stale",
+    "cli",
+    "developer-tools",
+    "zero-dependencies"
+  ],
+  "author": "Rushabh Shah",
+  "license": "MIT",
+  "engines": { "node": ">=14" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rushabh5000/git-clean-branches"
+  }
+}
