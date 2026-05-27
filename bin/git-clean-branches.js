@@ -60,12 +60,12 @@ function getMergedBranches(baseBranch) {
 }
 
 function getBranchLastCommit(branch) {
-  const out = git(`log -1 --format=%ci|||%s ${branch}`);
-  if (!out) return { date: null, subject: '' };
-  const [datePart, subject] = out.split('|||');
+  // Use separate git calls to avoid shell pipe/delimiter issues on Windows
+  const dateOut    = git(`log -1 --format=%ci ${branch}`);
+  const subjectOut = git(`log -1 --format=%s ${branch}`);
   return {
-    date:    new Date(datePart.trim()),
-    subject: (subject || '').trim(),
+    date:    dateOut ? new Date(dateOut.trim()) : null,
+    subject: (subjectOut || '').trim(),
   };
 }
 
