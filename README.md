@@ -1,5 +1,8 @@
 # git-clean-branches
 
+![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen) ![Node](https://img.shields.io/badge/node-%3E%3D14-blue) ![License: MIT](https://img.shields.io/badge/license-MIT-green) ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)
+
+
 Interactively clean up merged and stale local git branches. Zero dependencies.
 
 Unlike `git branch --merged | grep -v master | xargs git branch -d` (Unix-only, no confirmation), this works on Windows and prompts before deleting.
@@ -75,3 +78,19 @@ These are **never** deleted regardless of flags:
 ## License
 
 MIT
+
+---
+
+## Keywords
+
+`git branch cleanup` · `delete merged branches` · `stale branches` · `prune branches` · `clean git branches` · `remove old branches` · `git housekeeping` · `merged branches` · `cross-platform` · `zero dependencies`
+
+---
+
+<div align="center">
+
+**Built to solve, shared to help — Rushabh Shah 🛠️✨**
+
+<sub>One of 40+ zero-dependency developer CLI tools — no <code>node_modules</code>, ever.</sub>
+
+</div>

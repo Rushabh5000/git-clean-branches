@@ -13,11 +13,23 @@
     "stale",
     "cli",
     "developer-tools",
-    "zero-dependencies"
+    "zero-dependencies",
+    "git branch cleanup",
+    "delete merged branches",
+    "stale branches",
+    "prune branches",
+    "clean git branches",
+    "remove old branches",
+    "git housekeeping",
+    "merged branches",
+    "cross-platform",
+    "zero dependencies"
   ],
   "author": "Rushabh Shah",
   "license": "MIT",
-  "engines": { "node": ">=14" },
+  "engines": {
+    "node": ">=14"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/Rushabh5000/git-clean-branches"
