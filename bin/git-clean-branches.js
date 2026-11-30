@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 'use strict';
 
-const child_process = require('child_process');
+const { spawnSync } = require('child_process');
 const readline      = require('readline');
 
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 
 // ─── ANSI ─────────────────────────────────────────────────────────────────────
 const isTTY  = process.stdout.isTTY;
@@ -17,29 +17,24 @@ const yellow = t => c('33', t);
 const cyan   = t => c('36', t);
 
 // ─── Git helpers ──────────────────────────────────────────────────────────────
-function git(cmd) {
-  try {
-    return child_process.execSync(`git ${cmd}`, { encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'] }).trim();
-  } catch (e) {
-    return null;
-  }
+function git(...args) {
+  const r = spawnSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+  return r.status === 0 ? r.stdout.trim() : null;
 }
 
 function isGitRepo() {
-  return git('rev-parse --git-dir') !== null;
+  return git('rev-parse', '--git-dir') !== null;
 }
 
 function getCurrentBranch() {
-  return git('rev-parse --abbrev-ref HEAD');
+  return git('rev-parse', '--abbrev-ref', 'HEAD');
 }
 
 function getMainBranch() {
-  // Detect the main/master/trunk branch
   for (const name of ['main', 'master', 'trunk', 'develop']) {
-    if (git(`show-ref refs/heads/${name}`) !== null) return name;
+    if (git('show-ref', `refs/heads/${name}`) !== null) return name;
   }
-  // Fallback: get HEAD of origin
-  const originHead = git('remote show origin 2>/dev/null');
+  const originHead = git('remote', 'show', 'origin');
   if (originHead) {
     const m = originHead.match(/HEAD branch:\s+(\S+)/);
     if (m) return m[1];
@@ -48,21 +43,20 @@ function getMainBranch() {
 }
 
 function getAllBranches() {
-  const out = git('branch --format=%(refname:short)');
+  const out = git('branch', '--format=%(refname:short)');
   if (!out) return [];
   return out.split('\n').filter(Boolean);
 }
 
 function getMergedBranches(baseBranch) {
-  const out = git(`branch --merged ${baseBranch} --format=%(refname:short)`);
+  const out = git('branch', '--merged', baseBranch, '--format=%(refname:short)');
   if (!out) return new Set();
   return new Set(out.split('\n').filter(Boolean));
 }
 
 function getBranchLastCommit(branch) {
-  // Use separate git calls to avoid shell pipe/delimiter issues on Windows
-  const dateOut    = git(`log -1 --format=%ci ${branch}`);
-  const subjectOut = git(`log -1 --format=%s ${branch}`);
+  const dateOut    = git('log', '-1', '--format=%ci', '--', branch);
+  const subjectOut = git('log', '-1', '--format=%s', '--', branch);
   return {
     date:    dateOut ? new Date(dateOut.trim()) : null,
     subject: (subjectOut || '').trim(),
@@ -71,8 +65,7 @@ function getBranchLastCommit(branch) {
 
 function deleteBranch(branch, force = false) {
   const flag = force ? '-D' : '-d';
-  const result = git(`branch ${flag} ${branch}`);
-  return result !== null;
+  return git('branch', flag, '--', branch) !== null;
 }
 
 // ─── Interactive prompt ───────────────────────────────────────────────────────

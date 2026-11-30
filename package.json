@@ -1,6 +1,6 @@
 {
   "name": "@lowdep/git-clean-branches",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Interactively clean up merged and stale local git branches — zero dependencies",
   "bin": {
     "git-clean-branches": "bin/git-clean-branches.js"
