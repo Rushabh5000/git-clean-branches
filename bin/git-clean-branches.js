@@ -219,4 +219,9 @@ console.log();
   console.log();
 
   process.exit(errored > 0 ? 1 : 0);
-})();
+})().catch(err => {
+  console.error(red(`
+git-clean-branches: ${err && err.message ? err.message : err}
+`));
+  process.exit(1);
+});
